@@ -71,7 +71,7 @@ export const productApi = {
   getAll: async (): Promise<Product[]> => {
     if (cachedProducts) return cachedProducts;
     try {
-      const { data } = await axiosInstance.get<Product[]>('/products');
+      const { data } = await axiosInstance.get<Product[]>('/product');
       if (Array.isArray(data) && data.length > 0) {
         cachedProducts = data;
         return data;
@@ -81,4 +81,9 @@ export const productApi = {
       return FALLBACK_PRODUCTS;
     }
   },
+    getById: async (id: string): Promise<Product | null> => {
+    const all = await productApi.getAll();
+    return all.find((item) => item.id === id) || null;
+  },
+
 };

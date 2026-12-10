@@ -32,7 +32,6 @@ export function Header() {
   const [products, setProducts] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isCatalogOpen, setIsCatalogOpen] = useState(false);
 
   useEffect(() => {
     productApi.getAll().then(setProducts);
@@ -44,7 +43,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-gray-100">
-      {/* Верхняя мини-полоса как в макете */}
+      {/* Верхняя мини-полоса */}
       <div className="bg-[#F9FAFB] border-b border-gray-100 text-xs text-gray-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between">
           <div className="flex items-center gap-5">
@@ -54,16 +53,16 @@ export function Header() {
           </div>
           <div className="flex items-center gap-4">
             <span className="hidden sm:inline">Ежедневно с 10:00 до 21:00</span>
-            <a href="tel:+78005553535" className="font-semibold text-gray-800 hover:text-blue-600 flex items-center gap-1">
+            <a href="tel:+78127048697" className="font-semibold text-gray-800 hover:text-blue-600 flex items-center gap-1">
               <Phone className="w-3.5 h-3.5 text-blue-600" />
-              +7 (800) 555-35-35
+              +7 812 704 86 97
             </a>
           </div>
         </div>
       </div>
 
       {/* Основная шапка */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-4 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4 relative">
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <div className="w-9 h-9 rounded-xl bg-gray-900 text-white flex items-center justify-center font-bold text-lg">
@@ -74,17 +73,17 @@ export function Header() {
             </span>
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setIsCatalogOpen(!isCatalogOpen)}
-            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
+          {/* Кнопка перехода на страницу /catalog */}
+          <Link
+            href="/catalog"
+            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition"
           >
             <LayoutGrid className="w-4 h-4" />
             <span>Каталог</span>
-          </button>
+          </Link>
         </div>
 
-        {/* Поле поиска с живым выпадающим списком (как на 2-м скрине макета) */}
+        {/* Живой поиск */}
         <div className="flex-1 max-w-xl relative">
           <div className="relative">
             <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -110,7 +109,6 @@ export function Header() {
             )}
           </div>
 
-          {/* Выпадающее окно результатов поиска */}
           {isSearchOpen && searchQuery.trim() && (
             <div className="absolute left-0 right-0 top-12 bg-white rounded-2xl shadow-2xl border border-gray-100 p-3 z-50 space-y-2">
               <div className="flex items-center justify-between px-2 text-xs text-gray-400">
@@ -133,13 +131,17 @@ export function Header() {
                       key={item.id}
                       className="py-2.5 px-2 flex items-center justify-between gap-3 hover:bg-gray-50 rounded-xl transition"
                     >
-                      <div>
+                      <Link
+                        href={`/product/${item.id}`}
+                        onClick={() => setIsSearchOpen(false)}
+                        className="flex-1"
+                      >
                         <span className="text-[11px] font-semibold text-blue-600">{item.category}</span>
                         <p className="text-sm font-medium text-gray-900">{item.title}</p>
                         <p className="text-xs font-bold text-gray-800 mt-0.5">
                           {item.price.toLocaleString('ru-RU')} ₽
                         </p>
-                      </div>
+                      </Link>
                       <button
                         type="button"
                         onClick={() => addToCart(item.id)}
@@ -184,27 +186,24 @@ export function Header() {
         </div>
       </div>
 
-      {/* Выпадающая панель категорий при клике на "Каталог" */}
-      {isCatalogOpen && (
-        <div className="border-t border-gray-100 bg-white shadow-lg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-            {CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
-              return (
-                <Link
-                  key={cat.name}
-                  href={`/catalog?category=${cat.name}`}
-                  onClick={() => setIsCatalogOpen(false)}
-                  className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-blue-500 hover:bg-blue-50/40 transition"
-                >
-                  <Icon className="w-5 h-5 text-blue-600" />
-                  <span className="text-sm font-semibold text-gray-900">{cat.name}</span>
-                </Link>
-              );
-            })}
-          </div>
+      {/* Нижняя панель категорий как на макете */}
+      <nav className="border-t border-gray-100 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-4 overflow-x-auto text-xs font-semibold text-gray-700">
+          {CATEGORIES.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <Link
+                key={cat.name}
+                href={`/catalog?category=${cat.name}`}
+                className="flex items-center gap-1.5 py-1 px-2.5 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition shrink-0"
+              >
+                <Icon className="w-4 h-4 text-blue-600" />
+                <span>{cat.name}</span>
+              </Link>
+            );
+          })}
         </div>
-      )}
+      </nav>
     </header>
   );
 }

@@ -2,6 +2,7 @@
 
 import { Heart, ShoppingCart, Check } from 'lucide-react';
 import { Product } from '../model/types';
+import Link from 'next/link';
 
 interface ProductCardProps {
   product: Product;
@@ -67,9 +68,12 @@ export function ProductCard({
         </div>
 
         {/* Название и характеристики */}
+        <Link href={`/product/${product.id}`}>
         <h3 className="text-sm font-bold text-gray-900 line-clamp-2 mb-2 min-h-[40px]">
           {product.title}
         </h3>
+        </Link>
+       
 
         <ul className="space-y-1 mb-4">
           {product.specs.slice(0, 2).map((spec, idx) => (
