@@ -158,7 +158,7 @@ export function Header() {
         {/* Избранное и Корзина */}
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
-            href="/catalog?fav=true"
+            href="/favorites"
             className="relative p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
           >
             <Heart className="w-5 h-5" />

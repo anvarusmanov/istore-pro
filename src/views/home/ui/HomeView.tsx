@@ -221,32 +221,13 @@ export function HomeView() {
         </section>
       </div>
 
-      <section className="bg-[#F3F4F6] py-16 px-4 sm:px-6 overflow-hidden">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
-          <div className="w-56 h-72 rounded-[36px] bg-gray-900 p-2.5 shadow-2xl shrink-0 -rotate-6 border-2 border-gray-800 relative">
-            <div className="w-20 h-4 bg-gray-900 rounded-b-xl mx-auto absolute top-2.5 left-1/2 -translate-x-1/2 z-10" />
-            <div className="w-full h-full rounded-[28px] bg-white overflow-hidden flex flex-col items-center justify-center relative">
-              <img
-                src="/promo-phone.png"
-                alt="Промо акция"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
-                className="w-full h-full object-cover absolute inset-0 z-10"
-              />
-              <div className="flex flex-col items-center justify-center p-4 text-center">
-                <div className="w-14 h-14 rounded-2xl bg-blue-600/10 text-blue-600 flex items-center justify-center mb-2">
-                  <Mail className="w-7 h-7" />
-                </div>
-                <span className="text-xs font-extrabold text-gray-900">
-                  Скидка 10%
-                </span>
-                <span className="text-[10px] text-gray-400 mt-0.5">
-                  public/promo-phone.png
-                </span>
-              </div>
-            </div>
-          </div>
+      <section className="bg-[#F3F4F6] py-12 px-4 sm:px-6 overflow-hidden">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-10 lg:gap-16">
+          <img
+            src="/phone.svg"
+            alt="Подписка на рассылку акций"
+            className="w-64 sm:w-80 md:w-[360px] h-auto object-contain shrink-0"
+          />
 
           <div className="flex-1 space-y-5 max-w-lg w-full">
             <div>
