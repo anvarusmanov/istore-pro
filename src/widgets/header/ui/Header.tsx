@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { User } from 'lucide-react'
 import {
   Phone,
   Search,
@@ -17,7 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { Product, productApi, useShopStore } from "@/entities/product";
-import { User } from 'lucide-react'
+
 
 const CATEGORIES = [
   { name: "iPhone", icon: Smartphone },
@@ -166,13 +167,6 @@ export function Header() {
                       >
                         В корзину
                       </button>
-                      <Link
-                        href="/profile"
-                        aria-label="Личный кабинет"
-                        className="p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
-                      >
-                        <User className="w-5 h-5" />
-                      </Link>
                     </div>
                   ))}
                 </div>
@@ -194,7 +188,13 @@ export function Header() {
               </span>
             )}
           </Link>
-
+          <Link
+            href="/profile"
+            aria-label="Личный кабинет"
+            className="p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
+          >
+            <User className="w-5 h-5" />
+          </Link>
           <Link
             href="/basket"
             className="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs sm:text-sm font-semibold transition"
