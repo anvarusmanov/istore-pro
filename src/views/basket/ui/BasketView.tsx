@@ -25,12 +25,31 @@ export function BasketView() {
 
   const totalAmount = basketItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  const handleOrder = (e: React.FormEvent) => {
+   const handleOrder = (e: React.FormEvent) => {
     e.preventDefault();
     if (!phone.trim()) return;
+
+    const newOrder = {
+      id: `ORD-${Date.now().toString().slice(-5)}`,
+      date: new Date().toLocaleDateString('ru-RU'),
+      phone: phone.trim(),
+      address: address.trim() || 'Самовывоз из магазина',
+      total: totalAmount,
+      status: 'В обработке',
+      items: basketItems.map((i) => ({
+        title: i.title,
+        quantity: i.quantity,
+        price: i.price,
+      })),
+    };
+
+    const existing = JSON.parse(localStorage.getItem('istore_orders') || '[]');
+    localStorage.setItem('istore_orders', JSON.stringify([newOrder, ...existing]));
+
     clearCart();
     setOrdered(true);
   };
+
 
   if (ordered) {
     return (
@@ -38,17 +57,26 @@ export function BasketView() {
         <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" />
         <h1 className="text-2xl font-extrabold text-gray-900">Заказ оформлен!</h1>
         <p className="text-sm text-gray-500">
-          Менеджер iStore.Pro свяжется с вами в течение 5 минут для подтверждения доставки.
+          Заказ сохранён в вашем личном кабинете. Менеджер свяжется с вами в течение 5 минут.
         </p>
-        <Link
-          href="/"
-          className="inline-block px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold"
-        >
-          Вернуться на главную
-        </Link>
+        <div className="flex items-center justify-center gap-3 pt-2">
+          <Link
+            href="/profile"
+            className="px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold"
+          >
+            Мои заказы
+          </Link>
+          <Link
+            href="/"
+            className="px-5 py-3 rounded-xl bg-gray-100 text-gray-800 text-sm font-semibold"
+          >
+            На главную
+          </Link>
+        </div>
       </div>
     );
   }
+
 
   if (basketItems.length === 0) {
     return (

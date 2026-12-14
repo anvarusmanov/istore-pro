@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   Phone,
   Search,
@@ -15,22 +15,23 @@ import {
   Headphones,
   Cable,
   X,
-} from 'lucide-react';
-import { Product, productApi, useShopStore } from '@/entities/product';
+} from "lucide-react";
+import { Product, productApi, useShopStore } from "@/entities/product";
+import { User } from 'lucide-react'
 
 const CATEGORIES = [
-  { name: 'iPhone', icon: Smartphone },
-  { name: 'Mac', icon: Laptop },
-  { name: 'iPad', icon: Tablet },
-  { name: 'Watch', icon: Watch },
-  { name: 'AirPods', icon: Headphones },
-  { name: 'Аксессуары', icon: Cable },
+  { name: "iPhone", icon: Smartphone },
+  { name: "Mac", icon: Laptop },
+  { name: "iPad", icon: Tablet },
+  { name: "Watch", icon: Watch },
+  { name: "AirPods", icon: Headphones },
+  { name: "Аксессуары", icon: Cable },
 ];
 
 export function Header() {
   const { favorites, totalCartCount, addToCart } = useShopStore();
   const [products, setProducts] = useState<Product[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   useEffect(() => {
@@ -38,30 +39,44 @@ export function Header() {
   }, []);
 
   const searchResults = searchQuery.trim()
-    ? products.filter((p) => p.title.toLowerCase().includes(searchQuery.toLowerCase()))
+    ? products.filter((p) =>
+        p.title.toLowerCase().includes(searchQuery.toLowerCase()),
+      )
     : [];
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-gray-100">
-      {/* Верхняя мини-полоса */}
       <div className="bg-[#F9FAFB] border-b border-gray-100 text-xs text-gray-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between">
           <div className="flex items-center gap-5">
-            <Link href="/catalog" className="hover:text-blue-600 transition">Весь каталог</Link>
-            <Link href="/catalog?tag=hit" className="hidden sm:inline hover:text-blue-600 transition">Акции и скидки</Link>
-            <Link href="/catalog?tag=new" className="hidden md:inline hover:text-blue-600 transition">Trade-in и рассрочка</Link>
+            <Link href="/catalog" className="hover:text-blue-600 transition">
+              Весь каталог
+            </Link>
+            <Link
+              href="/catalog?tag=hit"
+              className="hidden sm:inline hover:text-blue-600 transition"
+            >
+              Акции и скидки
+            </Link>
+            <Link
+              href="/catalog?tag=new"
+              className="hidden md:inline hover:text-blue-600 transition"
+            >
+              Trade-in и рассрочка
+            </Link>
           </div>
           <div className="flex items-center gap-4">
             <span className="hidden sm:inline">Ежедневно с 10:00 до 21:00</span>
-            <a href="tel:+78127048697" className="font-semibold text-gray-800 hover:text-blue-600 flex items-center gap-1">
+            <a
+              href="tel:+78127048697"
+              className="font-semibold text-gray-800 hover:text-blue-600 flex items-center gap-1"
+            >
               <Phone className="w-3.5 h-3.5 text-blue-600" />
               +7 812 704 86 97
             </a>
           </div>
         </div>
       </div>
-
-      {/* Основная шапка */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4 relative">
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0">
@@ -72,8 +87,6 @@ export function Header() {
               iStore<span className="text-blue-600">.Pro</span>
             </span>
           </Link>
-
-          {/* Кнопка перехода на страницу /catalog */}
           <Link
             href="/catalog"
             className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition"
@@ -82,8 +95,6 @@ export function Header() {
             <span>Каталог</span>
           </Link>
         </div>
-
-        {/* Живой поиск */}
         <div className="flex-1 max-w-xl relative">
           <div className="relative">
             <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -101,7 +112,7 @@ export function Header() {
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => setSearchQuery("")}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -123,7 +134,9 @@ export function Header() {
               </div>
 
               {searchResults.length === 0 ? (
-                <p className="text-sm text-gray-500 text-center py-6">Ничего не найдено</p>
+                <p className="text-sm text-gray-500 text-center py-6">
+                  Ничего не найдено
+                </p>
               ) : (
                 <div className="max-h-72 overflow-y-auto divide-y divide-gray-50">
                   {searchResults.map((item) => (
@@ -136,10 +149,14 @@ export function Header() {
                         onClick={() => setIsSearchOpen(false)}
                         className="flex-1"
                       >
-                        <span className="text-[11px] font-semibold text-blue-600">{item.category}</span>
-                        <p className="text-sm font-medium text-gray-900">{item.title}</p>
+                        <span className="text-[11px] font-semibold text-blue-600">
+                          {item.category}
+                        </span>
+                        <p className="text-sm font-medium text-gray-900">
+                          {item.title}
+                        </p>
                         <p className="text-xs font-bold text-gray-800 mt-0.5">
-                          {item.price.toLocaleString('ru-RU')} ₽
+                          {item.price.toLocaleString("ru-RU")} ₽
                         </p>
                       </Link>
                       <button
@@ -149,6 +166,13 @@ export function Header() {
                       >
                         В корзину
                       </button>
+                      <Link
+                        href="/profile"
+                        aria-label="Личный кабинет"
+                        className="p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
+                      >
+                        <User className="w-5 h-5" />
+                      </Link>
                     </div>
                   ))}
                 </div>
